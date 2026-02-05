@@ -548,7 +548,7 @@ apply_actions()
 # Access gate
 check_access()
 
-# Styles
+# Styles (UPDATED: contrast fixes for banner + kv + card headings)
 st.markdown(
     f"""
 <style>
@@ -565,6 +565,21 @@ st.markdown(
   margin-bottom: 16px;
 }}
 
+/* ✅ FIX: Headings inside white cards (e.g. "Daily inputs", "Output") */
+.card h1, .card h2, .card h3, .card h4, .card h5, .card h6 {{
+  color: #020617 !important;
+  font-weight: 800 !important;
+}}
+.card [data-testid="stMarkdownContainer"] h1,
+.card [data-testid="stMarkdownContainer"] h2,
+.card [data-testid="stMarkdownContainer"] h3,
+.card [data-testid="stMarkdownContainer"] h4,
+.card [data-testid="stMarkdownContainer"] h5,
+.card [data-testid="stMarkdownContainer"] h6 {{
+  color: #020617 !important;
+  font-weight: 800 !important;
+}}
+
 .subtle {{
   color: #334155;
   font-size: 0.98rem;
@@ -579,6 +594,7 @@ st.markdown(
   font-size: 0.85rem;
 }}
 
+/* Banner base */
 .banner {{
   border: 1px solid #fed7aa;
   background: #fff7ed;
@@ -587,12 +603,34 @@ st.markdown(
   margin: 10px 0 12px 0;
 }}
 
+/* ✅ FIX: Privacy banner text contrast */
+.banner {{
+  color: #020617 !important;
+}}
+.banner b {{
+  color: #020617 !important;
+  font-weight: 800 !important;
+}}
+.banner .subtle {{
+  color: #1e293b !important;
+}}
+
 .kv {{
   border: 1px solid #cbd5e1;
   background: #ffffff;
   border-radius: 12px;
   padding: 12px 14px;
   margin: 12px 0;
+}}
+
+/* ✅ FIX: "Who this is for / not for / what you get" headings inside kv */
+.kv b {{
+  color: #020617 !important;
+  font-weight: 800 !important;
+}}
+/* ✅ FIX: Make the supporting kv text readable */
+.kv .subtle {{
+  color: #334155 !important;
 }}
 
 .footerline {{
@@ -869,3 +907,4 @@ st.markdown(
     f"</div>",
     unsafe_allow_html=True,
 )
+
